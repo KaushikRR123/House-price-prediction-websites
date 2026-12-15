@@ -1,9 +1,13 @@
 
+import os
 import joblib
 import pandas as pd
 
 # Load trained Random Forest model
-model = joblib.load("house_price_model.pkl")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "house_price_model.pkl")
+
+model = joblib.load(MODEL_PATH)
 
 
 def predict_house_price(
@@ -68,29 +72,31 @@ def predict_house_price(
 
 
 # Example house prediction
-price = predict_house_price(
-    bedrooms=3,
-    bathrooms=2.0,
-    sqft_living=1800,
-    sqft_lot=5000,
-    floors=1.0,
-    waterfront=0,
-    view=0,
-    condition=3,
-    grade=7,
-    sqft_above=1400,
-    sqft_basement=400,
-    yr_built=2005,
-    yr_renovated=0,
-    zipcode=98003,
-    lat=47.3,
-    long=-122.3,
-    sale_year=2015,
-    sale_month=5,
-    sqft_living15=1700,
-    sqft_lot15=5000
-)
+if __name__ == "__main__":
 
-print("\nHOUSE PRICE PREDICTION")
-print("----------------------")
-print(f"Estimated Price: ${price:,.2f}")
+    price = predict_house_price(
+        bedrooms=3,
+        bathrooms=2.0,
+        sqft_living=1800,
+        sqft_lot=5000,
+        floors=1.0,
+        waterfront=0,
+        view=0,
+        condition=3,
+        grade=7,
+        sqft_above=1400,
+        sqft_basement=400,
+        yr_built=2005,
+        yr_renovated=0,
+        zipcode=98003,
+        lat=47.3,
+        long=-122.3,
+        sale_year=2015,
+        sale_month=5,
+        sqft_living15=1700,
+        sqft_lot15=5000
+    )
+
+    print("\nHOUSE PRICE PREDICTION")
+    print("----------------------")
+    print(f"Estimated Price: ${price:,.2f}")
