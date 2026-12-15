@@ -3,7 +3,7 @@ import joblib
 import pandas as pd
 
 # Load trained Random Forest model
-model = joblib.load("random_forest_model.pkl")
+model = joblib.load("house_price_model.pkl")
 
 
 def predict_house_price(
